@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6주 AI 업무 자동화 강의 | 코딩 몰라도 괜찮아요</title>
+  <meta name="description" content="코딩 비전공자를 위한 6주 AI 업무 자동화 강의. 랜딩페이지와 내 대신 일해주는 AI 에이전트를 직접 만듭니다.">
+  <meta name="theme-color" content="#090b16">
+  <meta property="og:title" content="코딩 몰라도 괜찮아요. 6주 만에 AI로 내 업무를 자동화합니다.">
+  <meta property="og:description" content="아이디어만 있던 사람이 실제 동작하는 랜딩페이지와 AI 에이전트를 만드는 사람이 됩니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="[OG이미지URL]">
+  <style>
+    :root {
+      --bg: #080a14;
+      --bg-soft: #101322;
+      --panel: rgba(255, 255, 255, 0.075);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --line: rgba(255, 255, 255, 0.16);
+      --line-strong: rgba(151, 121, 255, 0.42);
+      --text: #f7f8ff;
+      --muted: #a8aec7;
+      --soft: #d6dbff;
+      --purple: #9c6bff;
+      --blue: #3ad7ff;
+      --cyan: #66f3d1;
+      --pink: #ff73bd;
+      --warning: #ffd36a;
+      --danger: #ff7a90;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --glow: 0 0 30px rgba(156, 107, 255, 0.55), 0 0 54px rgba(58, 215, 255, 0.22);
+      --radius: 8px;
+      --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(156, 107, 255, 0.24), transparent 28rem),
+        radial-gradient(circle at 88% 10%, rgba(58, 215, 255, 0.16), transparent 26rem),
+        radial-gradient(circle at 50% 72%, rgba(255, 115, 189, 0.11), transparent 30rem),
+        linear-gradient(180deg, #080a14 0%, #0d1020 46%, #080a14 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 78%);
+      z-index: -2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img, svg { display: block; max-width: 100%; }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -5rem;
+      z-index: 1000;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      background: var(--text);
+      color: #060815;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(8, 10, 20, 0.76);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-wrap {
+      max-width: var(--max);
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      box-shadow: var(--glow);
+    }
+
+    .logo-mark svg { width: 21px; height: 21px; }
+
+    .nav-links {
+      position: fixed;
+      inset: 72px 0 auto 0;
+      display: grid;
+      gap: 0.25rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 11, 22, 0.96);
+      transform: translateY(-130%);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links.is-open { transform: translateY(0); }
+
+    .nav-links a {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 0.75rem;
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hamburger {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+      content: "";
+      width: 20px;
+      height: 2px;
+      display: block;
+      border-radius: 99px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hamburger span::before { transform: translateY(-7px); }
+    .hamburger span::after { transform: translateY(5px); }
+    .hamburger[aria-expanded="true"] span { transform: rotate(45deg); }
+    .hamburger[aria-expanded="true"] span::before { transform: translateY(0) rotate(90deg); }
+    .hamburger[aria-expanded="true"] span::after { opacity: 0; }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 0.85rem 1.05rem;
+      color: var(--text);
+      font-weight: 800;
+      line-height: 1.15;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn:focus-visible,
+    .icon-btn:focus-visible,
+    .accordion-trigger:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(58, 215, 255, 0.42);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      box-shadow: 0 10px 34px rgba(58, 215, 255, 0.2), 0 10px 42px rgba(156, 107, 255, 0.25);
+    }
+
+    .btn-ghost {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .header-cta { display: none; }
+
+    .hero {
+      min-height: calc(100svh - 72px);
+      padding: 4.5rem 1rem 3rem;
+      display: grid;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 34px;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(102, 243, 209, 0.32);
+      border-radius: 999px;
+      background: rgba(102, 243, 209, 0.08);
+      color: #c8fff2;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      margin: 1rem 0 1rem;
+      max-width: 920px;
+      font-size: clamp(2.35rem, 10vw, 5.65rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #ffffff 0%, #dcd5ff 35%, #77e7ff 70%, #ffffff 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin: 0;
+      color: var(--soft);
+      font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .pulse {
+      position: relative;
+      isolation: isolate;
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    .pulse::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(156, 107, 255, 0.44), rgba(58, 215, 255, 0.26));
+      filter: blur(16px);
+      z-index: -1;
+      opacity: 0.75;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(156, 107, 255, 0); }
+      50% { box-shadow: var(--glow); }
+    }
+
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 34px;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--soft);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 350px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.045)),
+        radial-gradient(circle at 20% 15%, rgba(156, 107, 255, 0.32), transparent 14rem),
+        radial-gradient(circle at 92% 72%, rgba(58, 215, 255, 0.22), transparent 13rem);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(145deg, rgba(0, 0, 0, 0.9), transparent 75%);
+    }
+
+    .flow-card {
+      position: absolute;
+      width: min(82%, 320px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(8, 10, 20, 0.68);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      padding: 1rem;
+    }
+
+    .flow-card strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.98rem;
+    }
+
+    .flow-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .flow-card.one { left: 1rem; top: 1rem; }
+    .flow-card.two { right: 1rem; top: 40%; }
+    .flow-card.three { left: 2rem; bottom: 1.15rem; }
+
+    .connector {
+      position: absolute;
+      inset: 0;
+      opacity: 0.78;
+    }
+
+    main { overflow: hidden; }
+
+    section {
+      padding: 4.5rem 1rem;
+      scroll-margin-top: 90px;
+    }
+
+    .container {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-weight: 900;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 6vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-copy {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(16px);
+      padding: 1.15rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: var(--line-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32), 0 0 36px rgba(156, 107, 255, 0.13);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(156, 107, 255, 0.82), rgba(58, 215, 255, 0.72));
+      box-shadow: 0 10px 26px rgba(58, 215, 255, 0.17);
+    }
+
+    .icon svg { width: 24px; height: 24px; stroke: currentColor; }
+
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.14rem;
+      line-height: 1.32;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .proof-band {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .proof {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .proof strong {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .proof span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.8rem;
+      position: relative;
+    }
+
+    .week {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.065);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 70px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.9rem;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .week-num {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(156, 107, 255, 0.16);
+      color: #dcd2ff;
+      font-weight: 900;
+    }
+
+    .accordion-trigger strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .accordion-trigger span:not(.week-num):not(.chevron) {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .chevron {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .accordion-panel-inner {
+      padding: 0 1rem 1rem 4.75rem;
+      color: var(--muted);
+    }
+
+    .accordion-panel-inner ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .accordion-panel-inner li + li { margin-top: 0.35rem; }
+
+    .feature-wrap {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .instructor {
+      display: grid;
+      gap: 1.25rem;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(156, 107, 255, 0.12), rgba(58, 215, 255, 0.06));
+      padding: 1.2rem;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background:
+        linear-gradient(135deg, rgba(156, 107, 255, 0.35), rgba(58, 215, 255, 0.16)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 10px);
+      color: var(--soft);
+      font-weight: 900;
+    }
+
+    .instructor h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.45rem;
+    }
+
+    .instructor p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .testimonial {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .quote {
+      min-height: 100%;
+    }
+
+    .quote p {
+      color: var(--soft);
+      font-size: 1rem;
+    }
+
+    .quote footer {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .final-cta {
+      position: relative;
+      border-block: 1px solid rgba(255, 255, 255, 0.09);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(156, 107, 255, 0.3), transparent 20rem),
+        radial-gradient(circle at 78% 66%, rgba(58, 215, 255, 0.22), transparent 20rem),
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .cta-panel {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      background: rgba(8, 10, 20, 0.56);
+      backdrop-filter: blur(18px);
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+
+    .urgency {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      min-height: 36px;
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      color: #201504;
+      background: linear-gradient(135deg, var(--warning), #ff9f6a);
+      font-weight: 900;
+    }
+
+    .cta-panel h2 {
+      margin-bottom: 0.85rem;
+    }
+
+    .cta-panel p {
+      margin: 0 0 1.25rem;
+      color: var(--soft);
+    }
+
+    .site-footer {
+      padding: 2.5rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--soft);
+      font-weight: 700;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(3, 5, 12, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.is-open { display: flex; }
+
+    .modal-dialog {
+      width: min(100%, 560px);
+      max-height: min(90svh, 720px);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #101322;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 19, 34, 0.96);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .modal-head p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .icon-btn {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .form {
+      display: grid;
+      gap: 0.9rem;
+      padding: 1.1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    label {
+      color: var(--soft);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    input,
+    textarea {
+      min-height: 48px;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.9rem;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (min-width: 620px) {
+      .grid.two,
+      .grid.three,
+      .grid.four,
+      .testimonial,
+      .proof-band {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cta-panel { padding: 2rem; }
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        position: static;
+        display: flex;
+        align-items: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        transform: none;
+      }
+
+      .nav-links a {
+        min-height: 40px;
+        padding: 0 0.65rem;
+      }
+
+      .hamburger { display: none; }
+      .header-cta { display: inline-flex; }
+
+      .hero { padding-top: 5.5rem; }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.06fr) minmax(340px, 0.76fr);
+        align-items: center;
+      }
+
+      .grid.three,
+      .testimonial {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .feature-wrap {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .instructor {
+        grid-template-columns: auto 1fr;
+        padding: 1.6rem;
+      }
+
+      .proof-band {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .btn {
+        width: 100%;
+        padding-inline: 0.8rem;
+      }
+
+      .hero-actions { width: 100%; }
+
+      .accordion-panel-inner {
+        padding-left: 1rem;
+      }
+
+      .accordion-trigger {
+        grid-template-columns: 1fr auto;
+      }
+
+      .week-num { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="logo" href="#hero" aria-label="AI 자동화 부트캠프 홈">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" role="img">
+            <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>AI 자동화 6주</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#intro">강의소개</a>
+        <a href="#curriculum">커리큘럼</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary header-cta js-open-modal" type="button">수강신청</button>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="모바일 메뉴 열기" aria-controls="navLinks" aria-expanded="false">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="reveal">
+          <span class="eyebrow">마감 임박 · 조기 신청 혜택 [할인혜택]</span>
+          <h1><span class="gradient-text">코딩 몰라도 괜찮아요.</span><br>6주 만에 AI로 내 업무를 자동화합니다.</h1>
+          <p class="hero-copy">아이디어만 있던 사람이 실제 동작하는 랜딩페이지와 AI 에이전트, 즉 내 대신 일해주는 AI 비서를 만드는 사람이 됩니다.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary pulse js-open-modal" type="button">지금 수강 신청하기</button>
+            <a class="btn btn-ghost" href="#curriculum">6주 커리큘럼 보기</a>
+          </div>
+          <div class="keyword-row" aria-label="강의 키워드">
+            <span class="badge">비전공자 가능</span>
+            <span class="badge">실습 중심</span>
+            <span class="badge">AI 에이전트 제작</span>
+            <span class="badge">업무 자동화</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="AI 자동화 작업 흐름 시각화" role="img">
+          <svg class="connector" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+            <path d="M76 98 C174 84 194 210 302 202 C365 197 360 295 262 310 C180 322 178 354 92 342" stroke="url(#lineGrad)" stroke-width="3" stroke-dasharray="10 12"/>
+            <defs>
+              <linearGradient id="lineGrad" x1="50" y1="80" x2="360" y2="330" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#9c6bff"/>
+                <stop offset="1" stop-color="#3ad7ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="flow-card one">
+            <strong>반복 업무 입력</strong>
+            <p>보고서, 문의 응대, 자료 정리처럼 매일 반복되는 일을 정리합니다.</p>
+          </div>
+          <div class="flow-card two">
+            <strong>AI 에이전트 설계</strong>
+            <p>프롬프트와 도구를 연결해 대신 처리할 흐름을 만듭니다.</p>
+          </div>
+          <div class="flow-card three">
+            <strong>실무 결과물 완성</strong>
+            <p>6주 후 내 업무에 바로 쓰는 자동화 미니 프로젝트를 갖습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Pain Point</span>
+          <h2>이런 고민 있으셨나요?</h2>
+          <p class="section-copy">AI 도구는 많아졌지만, 내 업무에 어떻게 붙여야 할지 막막했다면 이 강의는 시작점을 아주 구체적으로 잡아드립니다.</p>
+        </div>
+        <div class="grid four">
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h12M4 17h9" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>반복 업무에 지쳤나요?</h3>
+            <p>매번 같은 자료를 정리하고 같은 문구를 보내는 시간을 줄이는 방법부터 배웁니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>코딩 공부를 포기했나요?</h3>
+            <p>문법 암기보다 AI에게 정확히 지시하고 결과를 고치는 실전 흐름에 집중합니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>아이디어만 쌓였나요?</h3>
+            <p>기획서에 멈춘 아이디어를 클릭 가능한 웹페이지와 자동화 흐름으로 바꿉니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>어디서 시작할지 모르나요?</h3>
+            <p>도구 선택, 프롬프트 작성, 결과물 개선까지 따라 할 수 있는 순서로 안내합니다.</p>
+          </article>
+        </div>
+        <div class="proof-band">
+          <div class="proof"><strong>[N]명</strong><span>누적 수강생</span></div>
+          <div class="proof"><strong>[N]%</strong><span>수강 만족도</span></div>
+          <div class="proof"><strong>6주</strong><span>실무 결과물 완성</span></div>
+          <div class="proof"><strong>1개+</strong><span>자동화 프로젝트 보유</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audience" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">For You</span>
+          <h2>이런 분께 딱 맞습니다</h2>
+          <p class="section-copy">전문 개발자가 되려는 과정이 아닙니다. 내 일을 더 빠르게 끝내고, 아이디어를 바로 검증하고 싶은 사람을 위한 실전 과정입니다.</p>
+        </div>
+        <div class="grid four">
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12M9 20v-7h6v7" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <h3>코딩 비전공 직장인</h3>
+            <p>업무 효율을 높이고 싶은 기획자, 마케터, 운영 담당자에게 맞습니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>기획자와 디자이너</h3>
+            <p>상상한 서비스를 말이 아닌 화면과 동작으로 빠르게 보여주고 싶은 분께 적합합니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v6c0 4-2.8 6.8-7 8-4.2-1.2-7-4-7-8V7l7-4z" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <h3>1인 창업가</h3>
+            <p>랜딩페이지, 문의 응대, 콘텐츠 제작 같은 초기 업무를 직접 자동화합니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 8h10M7 12h6M5 20l3-4h11V4H5v12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>AI 입문자</h3>
+            <p>툴 이름만 아는 상태에서 벗어나 내 업무에 맞게 조합하는 감각을 익힙니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="outcomes" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Outcome</span>
+          <h2>6주 후 달라지는 것</h2>
+          <p class="section-copy">듣고 끝나는 강의가 아니라, 내 손에 남는 결과물을 기준으로 설계했습니다.</p>
+        </div>
+        <div class="grid four">
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM4 9h16M8 13h4M8 16h8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>웹페이지 제작</h3>
+            <p>코딩 없이 AI 도구로 실제 동작하는 랜딩페이지를 만들고 수정할 수 있습니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 9V7a4 4 0 018 0v2M6 9h12v10H6zM9 13h.01M15 13h.01M10 16h4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>AI 에이전트 보유</h3>
+            <p>내 대신 일해주는 AI 비서를 만들어 반복 업무 처리 흐름을 갖게 됩니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17l5-5 4 4 7-8M4 20h16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>미니 프로젝트 완성</h3>
+            <p>업무 자동화 미니 프로젝트 완성본을 1개 이상 포트폴리오처럼 남깁니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h4l2-6 4 12 2-6h2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>툴 조합 능력</h3>
+            <p>AI 툴을 목적에 맞게 선택하고 연결해 업무 생산성을 높이는 기준을 배웁니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Curriculum</span>
+          <h2>주차별 인터랙티브 커리큘럼</h2>
+          <p class="section-copy">처음에는 AI에게 일을 맡기는 원리를 익히고, 마지막에는 내 업무 자동화 프로젝트를 완성합니다.</p>
+        </div>
+        <div class="timeline">
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="week1">
+              <span class="week-num">1</span>
+              <span><strong>바이브 코딩 핵심 원리와 실습</strong><span>코드를 외우지 않고 AI와 함께 만드는 법</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="week1">
+              <div class="accordion-panel-inner">
+                <ul>
+                  <li>AI에게 원하는 결과를 설명하는 구조를 익힙니다.</li>
+                  <li>실패한 결과를 수정 요청으로 개선하는 연습을 합니다.</li>
+                  <li>간단한 업무 도구를 만들어 자신감을 확보합니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="week2">
+              <span class="week-num">2</span>
+              <span><strong>Claude Code로 AI 작업 시작하기</strong><span>AI와 파일을 만들고 고치는 실전 작업 방식</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="week2">
+              <div class="accordion-panel-inner">
+                <ul>
+                  <li>작업 목표를 작은 단위로 나누는 방법을 배웁니다.</li>
+                  <li>AI가 만든 결과를 확인하고 수정하는 체크리스트를 익힙니다.</li>
+                  <li>비전공자도 따라 할 수 있는 파일 기반 작업 흐름을 경험합니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="week3">
+              <span class="week-num">3</span>
+              <span><strong>직접 만드는 강의 홍보 랜딩페이지</strong><span>아이디어를 실제 화면으로 검증하기</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="week3">
+              <div class="accordion-panel-inner">
+                <ul>
+                  <li>전환율 높은 랜딩페이지의 기본 구조를 이해합니다.</li>
+                  <li>헤드라인, CTA, 후기, FAQ를 실제 페이지로 구성합니다.</li>
+                  <li>모바일에서도 보기 좋은 화면을 AI와 함께 다듬습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="week4">
+              <span class="week-num">4</span>
+              <span><strong>나만의 AI 에이전트 만들기</strong><span>내 대신 일해주는 AI 비서 만들기</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="week4">
+              <div class="accordion-panel-inner">
+                <ul>
+                  <li>반복 업무를 AI가 처리할 수 있는 단계로 쪼갭니다.</li>
+                  <li>입력, 판단, 출력 흐름을 설계해 에이전트를 만듭니다.</li>
+                  <li>내 업무 사례에 맞춘 자동화 시나리오를 작성합니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="week5">
+              <span class="week-num">5</span>
+              <span><strong>자동화 확장 도구 실전 활용법</strong><span>자료 수집, 실행, 연결을 넓히는 도구 활용</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="week5">
+              <div class="accordion-panel-inner">
+                <ul>
+                  <li>OpenClaw와 헤르메스를 통해 작업 실행 범위를 넓히는 법을 배웁니다.</li>
+                  <li>단순 답변을 넘어 자료를 찾고 정리하고 실행하는 흐름을 만듭니다.</li>
+                  <li>도구명보다 내 업무에서 무엇을 자동화할 수 있는지에 초점을 맞춥니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="week6">
+              <span class="week-num">6</span>
+              <span><strong>실무를 자동화하는 최종 프로젝트</strong><span>내 업무에 바로 쓰는 완성본 만들기</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="week6">
+              <div class="accordion-panel-inner">
+                <ul>
+                  <li>수강생 각자의 업무 자동화 미니 프로젝트를 완성합니다.</li>
+                  <li>작동 여부, 개선점, 재사용 방법을 함께 점검합니다.</li>
+                  <li>강의 이후에도 혼자 확장할 수 있는 작업 루틴을 정리합니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Difference</span>
+          <h2>강의 특징</h2>
+          <p class="section-copy">AI를 잘 아는 사람이 설명만 하는 강의가 아니라, 비전공자가 실제로 결과를 낼 수 있게 설계한 실습 과정입니다.</p>
+        </div>
+        <div class="feature-wrap">
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V16h8v-1.3A7 7 0 0012 2z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>실습 중심</h3>
+            <p>매주 따라 만들고 바로 고쳐보며 AI와 일하는 감각을 몸에 익힙니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20h14M7 20V8l5-4 5 4v12M9 13h6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>결과물 중심</h3>
+            <p>랜딩페이지와 자동화 프로젝트처럼 눈에 보이고 작동하는 산출물을 남깁니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h5v5H4zM15 12h5v5h-5zM9 9h4a4 4 0 014 4M15 15h-4a4 4 0 01-4-4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>자동화 중심</h3>
+            <p>멋진 데모에서 끝나지 않고 반복 업무를 줄이는 흐름을 만드는 데 집중합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instructor" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Instructor</span>
+          <h2>강사 소개</h2>
+        </div>
+        <div class="instructor">
+          <div class="avatar" role="img" aria-label="강사 프로필 이미지 자리">[강사명]</div>
+          <div>
+            <h3>[강사명]</h3>
+            <p>비전공자도 AI 도구로 실무 결과물을 만들 수 있도록 돕는 강사입니다. 강의에서는 어려운 개발 용어보다 실제 업무에서 바로 쓰는 자동화 사고방식과 작업 루틴을 중심으로 안내합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Reviews</span>
+          <h2>수강 후기</h2>
+          <p class="section-copy">아래 후기는 페이지 시안용 예시입니다. 실제 수강 후기로 교체해 사용하세요.</p>
+        </div>
+        <div class="testimonial">
+          <article class="card quote">
+            <p>“코딩을 몰라서 매번 개발자에게 설명만 했는데, 이제는 제가 먼저 클릭 가능한 페이지를 만들어 보여줄 수 있게 됐습니다.”</p>
+            <footer>기획자 · [수강생명]</footer>
+          </article>
+          <article class="card quote">
+            <p>“반복해서 하던 자료 정리 업무를 AI 에이전트로 만들고 나니 매주 쓰던 시간이 확 줄었습니다.”</p>
+            <footer>마케터 · [수강생명]</footer>
+          </article>
+          <article class="card quote">
+            <p>“툴 이름만 많이 알던 상태에서 벗어나, 제 업무에 어떤 조합이 맞는지 판단할 수 있게 된 게 가장 컸습니다.”</p>
+            <footer>1인 창업가 · [수강생명]</footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+          <p class="section-copy">수강 전 가장 많이 궁금해하는 내용을 정리했습니다.</p>
+        </div>
+        <div class="faq-list">
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq1">
+              <span class="week-num">Q</span>
+              <span><strong>정말 코딩을 몰라도 수강할 수 있나요?</strong><span>난이도 안내</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="faq1">
+              <div class="accordion-panel-inner">네. 문법을 외우는 강의가 아니라 AI에게 원하는 결과를 설명하고, 결과를 확인하고, 필요한 수정을 요청하는 방식으로 진행합니다.</div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq2">
+              <span class="week-num">Q</span>
+              <span><strong>준비물이 필요한가요?</strong><span>수강 전 준비</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="faq2">
+              <div class="accordion-panel-inner">인터넷이 가능한 노트북과 기본 AI 도구 계정이 필요합니다. 세부 준비물은 개강 전 [모집일정] 안내와 함께 전달됩니다.</div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq3">
+              <span class="week-num">Q</span>
+              <span><strong>수강 기간은 어떻게 되나요?</strong><span>6주 과정</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="faq3">
+              <div class="accordion-panel-inner">총 6주 과정입니다. 주차별 실습을 따라가며 마지막 주에는 내 업무에 맞춘 자동화 미니 프로젝트를 완성합니다.</div>
+            </div>
+          </article>
+          <article class="week">
+            <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq4">
+              <span class="week-num">Q</span>
+              <span><strong>수강료와 환불 기준은 어떻게 되나요?</strong><span>결제 안내</span></span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="accordion-panel" id="faq4">
+              <div class="accordion-panel-inner">수강료는 [수강료]이며, 환불 기준은 [환불정책]에 따릅니다. 실제 운영 정책에 맞게 해당 문구를 교체해 주세요.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta reveal" id="apply">
+      <div class="container">
+        <div class="cta-panel">
+          <span class="urgency">마감 임박 · 조기 신청 혜택</span>
+          <h2>지금 신청하고 [할인혜택] 받기</h2>
+          <p>6주 후, 내 손으로 만든 AI 에이전트가 내 업무를 대신합니다. 더 이상 어디서 시작할지 고민하지 말고 첫 결과물을 만들어보세요.</p>
+          <button class="btn btn-primary pulse js-open-modal" type="button">지금 수강 신청하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>AI 자동화 6주</strong>
+        <p>이메일: [email@example.com] · 카카오채널: [카카오채널명]</p>
+      </div>
+      <div class="footer-links" aria-label="SNS 링크">
+        <a href="#" aria-label="인스타그램 링크">Instagram</a>
+        <a href="#" aria-label="유튜브 링크">YouTube</a>
+        <a href="#" aria-label="블로그 링크">Blog</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">수강 신청하기</h2>
+          <p id="modalDesc">신청 정보를 남겨주시면 [모집일정]에 맞춰 안내드립니다.</p>
+        </div>
+        <button class="icon-btn" id="modalClose" type="button" aria-label="신청 폼 닫기">×</button>
+      </div>
+      <form class="form" id="applyForm">
+        <div class="field">
+          <label for="name">이름</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
+        </div>
+        <div class="field">
+          <label for="email">이메일</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="phone">연락처</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000">
+        </div>
+        <div class="field">
+          <label for="goal">자동화하고 싶은 업무</label>
+          <textarea id="goal" name="goal" placeholder="예: 고객 문의 답변 초안 작성, 주간 보고서 정리"></textarea>
+        </div>
+        <p class="form-note">제출 버튼은 데모용입니다. 실제 신청 연동 시 폼 처리 주소를 연결해 주세요.</p>
+        <button class="btn btn-primary" type="submit">신청 정보 제출하기</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+    const modal = document.getElementById("applyModal");
+    const modalClose = document.getElementById("modalClose");
+    const applyForm = document.getElementById("applyForm");
+    let lastFocused = null;
+
+    function setPanelState(trigger, expanded) {
+      const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      trigger.setAttribute("aria-expanded", String(expanded));
+      if (!panel) return;
+      panel.style.maxHeight = expanded ? panel.scrollHeight + "px" : "0px";
+    }
+
+    document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+      setPanelState(trigger, trigger.getAttribute("aria-expanded") === "true");
+      trigger.addEventListener("click", () => {
+        const expanded = trigger.getAttribute("aria-expanded") === "true";
+        setPanelState(trigger, !expanded);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".accordion-trigger[aria-expanded='true']").forEach((trigger) => {
+        setPanelState(trigger, true);
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "모바일 메뉴 닫기" : "모바일 메뉴 열기");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "모바일 메뉴 열기");
+      });
+    });
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      const firstInput = modal.querySelector("input, button, textarea");
+      if (firstInput) firstInput.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll(".js-open-modal").forEach((button) => {
+      button.addEventListener("click", openModal);
+    });
+
+    modalClose.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+
+      if (event.key === "Tab" && modal.classList.contains("is-open")) {
+        const focusables = modal.querySelectorAll("button, input, textarea, a[href]");
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    applyForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const submitButton = applyForm.querySelector("button[type='submit']");
+      submitButton.textContent = "신청 정보가 저장되었습니다";
+      submitButton.disabled = true;
+      setTimeout(() => {
+        submitButton.textContent = "신청 정보 제출하기";
+        submitButton.disabled = false;
+        applyForm.reset();
+        closeModal();
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
